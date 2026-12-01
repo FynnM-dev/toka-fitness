@@ -24,7 +24,6 @@ namespace toka_fitness.Controllers
             }
             else
             {
-                ViewBag.UserId = HttpContext.Session.GetInt32("UserId");
                 return View();
             }
         }
@@ -34,7 +33,10 @@ namespace toka_fitness.Controllers
             {
                 return RedirectToAction("Index", "Home");
             }
-            else { return View(); }
+            else
+            {
+                return View();
+            }
 
         }
         public IActionResult Logout()
@@ -228,6 +230,36 @@ namespace toka_fitness.Controllers
                 TempData["Error"] = "An error has occurred, please try again or contact support";
                 return RedirectToAction("Profile");
 
+            }
+        }
+        // This is the function for a user to delete their account
+        [HttpPost]
+        public IActionResult DeleteAccount()
+        {
+            int? UserId = HttpContext.Session.GetInt32("UserId");
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    string deleteQuery = "DELETE FROM [User] WHERE UserId=@UserId";
+                    using (SqlCommand deleteCommand = new SqlCommand(deleteQuery, connection))
+                    {
+                        deleteCommand.Parameters.AddWithValue("@UserId", UserId);
+
+                        connection.Open();
+                        deleteCommand.ExecuteNonQuery();
+                    }
+                }
+                HttpContext.Session.Clear(); // Log the user out
+                TempData["Success"] = "Successfully deleted your account, sorry to see you go!";
+                return RedirectToAction("Register");
+            }
+
+            catch (Exception ex) // Log the error and tell the user an error has occurred
+            {
+                Console.WriteLine($"Error deleting account: { ex.Message}");
+                TempData["Error"] = "An error has occurred please try again or contact support";
+                return RedirectToAction("Settings");
             }
         }
     }

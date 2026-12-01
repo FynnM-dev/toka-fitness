@@ -6,6 +6,13 @@
 
 <h1 class="display-5 mb-3">Register an account</h1>
 
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-danger">
+        <span>@TempData["Success"]</span>
+    </div>
+}
+
 <div class="card shadow w-50 mx-auto">
     <div class="card-body">
         @* Show the user a warning message or a success message if there is one *@

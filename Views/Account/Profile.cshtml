@@ -1,11 +1,11 @@
 ﻿@{
     ViewData["Title"] = "My Account";
     var Username = Context.Session.GetString("Username");
-    var AccountType = Context.Session.GetString("IsAdmin");
+    var isAdmin = Context.Session.GetString("IsAdmin");
 }
 
 <h1 class="display-5 mb-3">Welcome back, @Username</h1>
-@if (AccountType == "True")
+@if (isAdmin == "True")
 {
     <p class="text-muted">Signed in as admin.</p>
 }
@@ -54,10 +54,54 @@
                 <input class="form-check-input" id="unhidePassCheck" type="checkbox" onclick="unhidePass()" />
                 <label class="form-check-label" for="unhidePassCheck">Show Password</label>
             </div>
-            <button type="submit" class="btn btn-outline-secondary mt-3 form-group w-50" asp-action="changePassword">Change Password</button>
+            <button type="submit" class="btn btn-outline-secondary mt-3 form-group w-50" asp-action="ChangePassword">Change Password</button>
 
         </form>
     </div>
 </div>
 
-<a class="btn btn-warning mt-5" asp-controller="Account" asp-action="Logout">Logout</a>
+
+<div class="flex-row">
+    <a class="btn btn-warning mt-5" asp-controller="Account" asp-action="Logout">Logout</a>
+
+    <form method="post" asp-controller="Account">
+        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">Delete Account</button>
+    </form>
+</div>
+
+<div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-labelledby="deleteAccountModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteAccountModalLabel">
+                    Confirm Account Deletion
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                Are you sure you want to delete your account?
+                This action cannot be undone.
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <form asp-controller="Account" asp-action="DeleteAccount" method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit" class="btn btn-danger">
+                        Yes, Delete My Account
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
