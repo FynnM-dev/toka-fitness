@@ -1,0 +1,38 @@
+﻿@model IEnumerable<MembershipModel>
+
+@{
+    ViewData["Title"] = "Choose a membership";
+}
+
+<h1 class="display-5 mb-3">Our memberships</h1>
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger mb-3">
+        <p>@ViewBag.ErrorMessage</p>
+    </div>
+}
+
+@if (Model != null && Model.Any())
+{
+    <div class="card-group">
+        @foreach (var membership in Model)
+        {
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title text-center">@membership.Name</h3>
+                    <p class="card-text">@membership.Description</p>
+                    <h4 class="card-text text-lg-center">£@membership.Price</h4>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-info">Learn more</button>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+else
+{
+    <p class="text-muted">No memberships found. Please contact support if you think this is a mistake.</p>
+}
