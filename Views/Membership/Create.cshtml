@@ -1,0 +1,56 @@
+﻿@model MembershipModel
+
+@{
+    ViewData["Title"] = "Create a Membership";
+}
+
+@* If there is a success or an error message, show it to the user *@
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success mb-3">
+        <span>@TempData["Success"]</span>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger mb-3">
+        <span>@TempData["Error"]</span>
+    </div>
+}
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger mb-3">
+        <span>@ViewBag.ErrorMessage</span>
+    </div>
+}
+
+<div class="card shadow w-50 mx-auto">
+    <div class="card-body">
+
+        @* This form gathers the inputs for Membership model *@
+        <form method="post" asp-controller="Membership">
+            <div class="form-group">
+                <label asp-for="Name"></label>
+                <input class="form-control" asp-for="Name" />
+                <span class="text-danger" asp-validation-for="Name"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <label asp-for="Price"></label>
+                <input class="form-control" asp-for="Price" type="number" step="any" />
+                <span class="text-danger" asp-validation-for="Price"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <label asp-for="Description"></label>
+                <input class="form-control" asp-for="Description" />
+                <span class="text-danger" asp-validation-for="Description"></span>
+            </div>
+
+            <button class="btn btn-warning mt-3 mx-auto" type="submit" asp-action="CreateMembership">Create Membership</button>
+        </form>
+
+    </div>
+</div>

@@ -37,11 +37,16 @@
                                 <a class="nav-link text-light btn btn-primary" asp-area="" asp-controller="Account" asp-action="Register">Create an Account</a>
                             </li>
                         }
-                        else{
+                        else
+                        {
                             <li class="nav-item">
                                 <a class="nav-link text-info" asp-area="" asp-controller="Account" asp-action="Profile">@Username</a>
                             </li>
                         }
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Membership" asp-action="Index" asp-area="">Our Memberships</a>
+                        </li>
 
                         @if (IsAdmin == "True")
                         {
@@ -49,10 +54,6 @@
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Membership" asp-action="Manage">Manage Memberships</a>
                             </li>
                         }
-
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Membership" asp-action="Index" asp-area="">Our Memberships</a>
-                        </li>
 
                     </ul>
                 </div>

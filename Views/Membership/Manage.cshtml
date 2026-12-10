@@ -1,0 +1,119 @@
+﻿@model IEnumerable<MembershipModel>
+
+@{
+    ViewData["Title"] = "Manage Memberships";
+}
+
+@* If there is a success or an error message, show it to the user *@
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success mb-3">
+        <span>@TempData["Success"]</span>
+    </div>
+}
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger mb-3">
+        <span>@ViewBag.ErrorMessage</span>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger mb-3">
+        <span>@TempData["Error"]</span>
+    </div>
+}
+
+
+@* Only try to show memberships if there are any *@
+@if (Model != null && Model.Any())
+{
+    <h1 class="display-5">Manage Memberships</h1>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Membership Id</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Options</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @* New table row for every membership found *@
+            @foreach (var membership in Model)
+            {
+                <tr>
+                    <td>@membership.Id</td>
+                    <td>@membership.Name</td>
+                    <td>@membership.Price</td>
+                    <td>@membership.Description</td>
+                    <td>
+                        <a asp-action="Edit" asp-controller="Membership" asp-route-id="@membership.Id" class="btn btn-primary">Edit</a>
+                    </td>
+                    <td>
+                        @{
+                            var modalId = $"deleteModal-{membership.Id}";
+                            var membershipName = membership.Name;
+                        }
+
+                        @* Delete membership option *@
+                        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#@modalId">Delete</button>
+
+                        @* Modal popup to confirm the admin wants to delete the membership *@
+                        <div class="modal fade" id="@modalId" tabindex="-1" aria-labelledby="deleteModelLabel" aria-hidden="true">
+
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="@(modalId)-label">
+                                            Confirm Membership Deletion
+                                        </h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+
+                                    <div class="modal-body">
+                                        Are you sure you want to delete the membership, @(membershipName)? This action cannot be undone.
+                                    </div>
+
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                            Cancel
+                                        </button>
+
+                                        @* The real button that deletes the membership *@
+                                        <form asp-controller="Membership" asp-action="DeleteMembership" method="post">
+
+                                            @* Pass the membership name and Id into the MembershipController *@
+                                            <input type="hidden" name="Id" value="@membership.Id" />
+                                            <input type="hidden" name="Name" value="@membership.Name" />
+
+                                            <button type="submit" class="btn btn-danger">
+                                                Yes, Delete this membership
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a asp-action="Create" class="btn btn-lg btn-warning">Create A Membership</a>
+
+}
+@* If there are no memberships found, prompt the admin to create one*@
+else
+{
+    <h1 class="display-5">No memberships found</h1>
+
+    <a asp-action="Create" class="btn btn-lg btn-warning">Create One</a>
+}
